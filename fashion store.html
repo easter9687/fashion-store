@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fashion Store</title>
+  <style>
+    /* RESET / base */
+    :root{
+      --bg:#faf9f7;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#d63384;
+      --accent-2:#1f6feb;
+      --shadow: 0 6px 18px rgba(18,18,20,0.06);
+      --radius:14px;
+      --max-width:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, var(--bg) 0%, #fff 100%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      justify-content:center;
+      padding:36px 20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background:transparent;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background-image: linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow:var(--shadow);
+      font-size:18px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.2px;
+    }
+    .brand p{margin:0; font-size:13px; color:var(--muted)}
+    nav a{
+      margin-left:14px;
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    /* hero */
+    .hero{
+      display:flex;
+      gap:22px;
+      align-items:center;
+      background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+      padding:20px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+    }
+    .hero-left{flex:1}
+    .hero-left h2{margin:0 0 8px 0; font-size:22px}
+    .hero-left p{margin:0; color:var(--muted)}
+    .hero-right{
+      min-width:220px;
+      padding:10px;
+      background:linear-gradient(180deg,#fff,#fff0);
+      border-radius:12px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      align-items:center;
+      box-shadow:var(--shadow);
+    }
+
+    /* product grid */
+    .section-title{
+      margin:22px 0 12px 0;
+      font-size:18px;
+      color:#0f172a;
+      font-weight:700;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap:18px;
+    }
+    .card{
+      background:var(--card);
+      padding:14px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform:translateY(-6px); box-shadow:0 12px 28px rgba(18,18,20,0.08); }
+    .thumb{
+      height:150px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#f6d7e6,#e8f0ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#111827;
+      font-size:20px;
+    }
+    .price-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:auto;
+    }
+    .btn{
+      padding:8px 12px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      box-shadow:0 6px 16px rgba(214,51,132,0.18);
+    }
+
+    /* sales table */
+    .table-wrap{
+      overflow:auto;
+      margin-top:12px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+      background:var(--card);
+      padding:12px;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+    }
+    thead th{
+      text-align:left;
+      padding:10px 12px;
+      font-weight:700;
+      letter-spacing:0.2px;
+      color:#0f172a;
+    }
+    tbody td{
+      padding:12px;
+      color:var(--muted);
+      border-top:1px solid #f3f4f6;
+    }
+    .badge{
+      display:inline-block;
+      padding:6px 8px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05);
+    }
+    .badge.sale{ background:linear-gradient(90deg,#fff4f8, #ffdce6); color:var(--accent); }
+    .badge.new{ background:linear-gradient(90deg,#f0f7ff,#e3f0ff); color:var(--accent-2); }
+
+    /* benefits + footer */
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:18px;
+      margin-top:18px;
+    }
+    .benefits{
+      background:var(--card);
+      padding:16px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+    }
+    .benefits ul{ margin:0; padding-left:18px; color:var(--muted) }
+
+    footer{
+      margin-top:26px;
+      padding:16px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* responsiveness */
+    @media (max-width:880px){
+      .two-col{ grid-template-columns: 1fr; }
+      .hero{flex-direction:column; align-items:stretch}
+      .hero-right{min-width:unset; width:100%}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">FS</div>
+        <div>
+          <h1>Fashion Store</h1>
+          <p>Style. Quality. You.</p>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#collection">Collection</a>
+        <a href="#sales">Sales</a>
+        <a href="#benefits">Why Shop</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Hero: Fashion Store intro">
+      <div class="hero-left">
+        <h2>Welcome to Fashion Store — curated modern fashion</h2>
+        <p>Discover trending pieces, limited-time offers, and a seamless shopping experience. Browse our collections below to find outfits for every occasion.</p>
+      </div>
+      <div class="hero-right">
+        <!-- decorative -->
+        <div style="text-align:center;">
+          <div style="font-weight:800; font-size:14px">Limited Offer</div>
+          <div style="font-size:12px; color:var(--muted)">Up to 40% off selected items</div>
+        </div>
+      </div>
+    </section>
+
+    <h3 id="collection" class="section-title">Featured Collections</h3>
+    <div class="grid" aria-live="polite">
+      <!-- Card 1 -->
+      <article class="card" role="article">
+        <div class="thumb">Dresses</div>
+        <div>
+          <strong>Summer Breeze Dress</strong>
+          <div style="color:var(--muted); font-size:13px">Lightweight fabric, perfect for daytime outings.</div>
+        </div>
+        <div class="price-row">
+          <div style="font-weight:800">KES 3,200</div>
+          <button class="btn" onclick="alert('Add to cart: Summer Breeze Dress')">Add</button>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <div class="thumb">Jackets</div>
+        <div>
+          <strong>Classic Trench</strong>
+          <div style="color:var(--muted); font-size:13px">Timeless cut with water-resistant finish.</div>
+        </div>
+        <div class="price-row">
+          <div style="font-weight:800">KES 5,800</div>
+          <button class="btn" onclick="alert('Add to cart: Classic Trench')">Add</button>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <div class="thumb">Shoes</div>
+        <div>
+          <strong>Leather Sneakers</strong>
+          <div style="color:var(--muted); font-size:13px">Comfort-first design for everyday wear.</div>
+        </div>
+        <div class="price-row">
+          <div style="font-weight:800">KES 4,100</div>
+          <button class="btn" onclick="alert('Add to cart: Leather Sneakers')">Add</button>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card">
+        <div class="thumb">Accessories</div>
+        <div>
+          <strong>Minimalist Watch</strong>
+          <div style="color:var(--muted); font-size:13px">Sleek, water resistant, unisex.</div>
+        </div>
+        <div class="price-row">
+          <div style="font-weight:800">KES 2,450</div>
+          <button class="btn" onclick="alert('Add to cart: Minimalist Watch')">Add</button>
+        </div>
+      </article>
+    </div>
+
+    <h3 id="sales" class="section-title">Upcoming Sale Offers</h3>
+    <div class="table-wrap" role="region" aria-label="Upcoming sales">
+      <table>
+        <thead>
+          <tr>
+            <th>Offer</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Discount</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge sale">End of Season</span></td>
+            <td>2025-10-01</td>
+            <td>2025-10-14</td>
+            <td>Up to 40%</td>
+            <td>Selected dresses & jackets. Limited stock—shop early!</td>
+          </tr>
+          <tr>
+            <td><span class="badge new">New Arrivals Promo</span></td>
+            <td>2025-10-20</td>
+            <td>2025-10-27</td>
+            <td>20% off</td>
+            <td>Introductory discount on new footwear collection.</td>
+          </tr>
+          <tr>
+            <td><span class="badge sale">Black Weekend</span></td>
+            <td>2025-11-28</td>
+            <td>2025-11-30</td>
+            <td>Up to 50%</td>
+            <td>Site-wide deals across all categories.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <section id="benefits" class="benefits" aria-labelledby="why">
+        <h4 id="why" style="margin-top:0">Why shop at Fashion Store?</h4>
+        <ul>
+          <li>Carefully curated collections — quality pieces that last.</li>
+          <li>Competitive pricing and frequent promotions to save you money.</li>
+          <li>Secure checkout and reliable delivery across Kenya.</li>
+          <li>Easy returns policy and responsive customer support.</li>
+        </ul>
+      </section>
+
+      <aside style="background:var(--card); padding:16px; border-radius:12px; box-shadow:var(--shadow)">
+        <h4 style="margin-top:0">Inventory snapshot</h4>
+        <p style="color:var(--muted); font-size:14px">
+          Track items in the backend to show how many pieces are available, sold, or on order.
+          (Part 2 of the assignment will add the database and inventory tracking.)
+        </p>
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <div style="flex:1; padding:10px; background:#fff; border-radius:10px; text-align:center">
+            <div style="font-weight:800">120</div>
+            <div style="font-size:12px; color:var(--muted)">Total items</div>
+          </div>
+          <div style="flex:1; padding:10px; background:#fff; border-radius:10px; text-align:center">
+            <div style="font-weight:800">42</div>
+            <div style="font-size:12px; color:var(--muted)">On sale</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Fashion Store — All rights reserved.
+    </footer>
+
+  </div>
+
+  <script>
+    // small JS for footer date and simple interactivity example
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Example: clicking a badge in the table could highlight rows (small demo)
+    document.querySelectorAll('.badge').forEach(b=>{
+      b.addEventListener('click', () => {
+        b.closest('tr').style.background = 'linear-gradient(90deg, #fff8fb, #fff)';
+        setTimeout(()=> b.closest('tr').style.background = '', 1200);
+      });
+    });
+  </script>
+</body>
+</html>
